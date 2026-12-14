@@ -7,6 +7,10 @@
     {
       "binding": "ZEPP_KV",
       "id": "b9fb3d5624684071935743d4d6a74775"
+    },
+    {
+      "binding": "OAUTH_KV",
+      "id": "395030328f534b6f97ed3ae953eed348"
     }
   ]
 }
