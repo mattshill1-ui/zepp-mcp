@@ -59,6 +59,29 @@ function createServer(env: Env): McpServer {
 
 const app = new Hono<{ Bindings: Env }>()
 
+app.get("/oauth-check", c => {
+  const id = c.env.GOOGLE_CLIENT_ID || ""
+  const cleanId = id.trim()
+  const valid =
+    /^\d+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/
+
+  c.header("Cache-Control", "no-store")
+
+  return c.json({
+    client_id_configured: Boolean(id),
+    client_id_format_valid: valid.test(cleanId),
+    client_id: valid.test(cleanId)
+      ? cleanId
+      : "Invalid or missing",
+    client_id_length: id.length,
+    whitespace_detected: id !== cleanId,
+    client_secret_configured:
+      Boolean(c.env.GOOGLE_CLIENT_SECRET),
+    allowed_email_configured:
+      Boolean(c.env.ALLOWED_EMAIL),
+  })
+})
+
 app.get("/", c => {
   return c.json({
     name: "zepp-mcp",
