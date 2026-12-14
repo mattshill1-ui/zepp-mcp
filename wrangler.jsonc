@@ -1,0 +1,12 @@
+{
+  "name": "zepp-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    {
+      "binding": "ZEPP_KV",
+      "id": "b9fb3d5624684071935743d4d6a74775"
+    }
+  ]
+}
