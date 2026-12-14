@@ -1,3 +1,5 @@
+// Personal Zepp MCP - secured Cloudflare deployment
+
 import OAuthProvider, {
   type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider"
